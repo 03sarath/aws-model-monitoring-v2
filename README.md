@@ -4,6 +4,10 @@ A 30-minute hands-on MLOps lab for monitoring a live Amazon SageMaker endpoint *
 
 > **Why no Model Monitor schedules?** Amazon SageMaker Model Monitor schedules (`CreateDataQualityJobDefinition`) are in maintenance mode and closed to new AWS accounts. `DefaultModelMonitor.suggest_baseline()` still works because it runs as a standard SageMaker Processing job. This repo replaces Model Monitor schedules with a lightweight **Population Stability Index (PSI)** drift check and an **EventBridge + AWS Lambda** schedule that works on any AWS account.
 
+## Architecture
+
+![AWS SageMaker Model Monitoring — PSI Drift Detection Architecture](docs/architecture.jpg)
+
 ## What this repo does
 
 1. **Part A — Deploy & Capture:** Uploads a pre-trained XGBoost churn model (`model/xgb-churn-prediction-model.tar.gz`), deploys a real-time SageMaker endpoint with `DataCaptureConfig` enabled, sends sample traffic, and inspects the captured JSONL files in S3.
