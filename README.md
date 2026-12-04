@@ -65,7 +65,7 @@ A 30-minute hands-on MLOps lab for deploying a real-time ML model on Amazon Sage
 
 ### AWS Service Quotas (Service Quotas → Amazon SageMaker)
 - `ml.m4.xlarge for endpoint usage` >= 1 (Part A endpoint; or change `instance_type` to `ml.m5.xlarge` / `ml.t2.medium`)
-- `ml.m5.xlarge for processing job usage` >= 1 (Part B `suggest_baseline()`)
+- `ml.t3.xlarge for processing job usage` >= 2 (Part B `suggest_baseline()`)
 
 ### IAM Permissions
 Your SageMaker Notebook execution role needs:
@@ -162,11 +162,11 @@ Run the notebook **top-to-bottom in order**. Below is a plain-English explanatio
 | `baseline_results_prefix` / `baseline_results_uri` | Folder/URI for generated `statistics.json` & `constraints.json` | Output location of the Processing job. |
 
 #### Cell B3 — Run `suggest_baseline()` Processing Job
-**What it does:** Runs a SageMaker Processing job (`ml.m5.xlarge`) that profiles every column of the training CSV to compute min, max, mean, standard deviation, and data-type constraints. *(Takes ~4–5 minutes; still works on new AWS accounts.)*
+**What it does:** Runs a SageMaker Processing job (`2 × ml.t3.xlarge`) that profiles every column of the training CSV to compute min, max, mean, standard deviation, and data-type constraints. *(Takes ~4–5 minutes; still works on new AWS accounts.)*
 
 | Variable | What it holds | Why we need it |
 | :--- | :--- | :--- |
-| `my_default_monitor` | `DefaultModelMonitor` configured with `ml.m5.xlarge` | Launches the SageMaker baseline Processing job. |
+| `my_default_monitor` | `DefaultModelMonitor` configured with `2 × ml.t3.xlarge` | Launches the SageMaker baseline Processing job. |
 
 #### Cells B4–B5 — View Baseline Statistics & Constraints
 **What it does:** Loads the generated JSON reports into pandas DataFrames using `pd.json_normalize`.
